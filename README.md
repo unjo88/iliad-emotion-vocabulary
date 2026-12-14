@@ -78,6 +78,8 @@ python code/run_reliability.py data/recoding_template.csv
 
 > 연관강도(PMI·nPMI·LogDice)의 공기 집계는 원문 행을 입력으로 하므로, 공개본에는 산출 **결과값**(`association_strength_pairs.csv`)만 수록합니다.
 
+> **인물 식별 기준(character identification)**: 공기 집계에서 인물은 원칙적으로 **고유명 정확 일치**로 식별하며, **아가멤논만 표준 부칭**(Atreides · “son of Atreus” · “Atreus’ son”)을 포함합니다. 이 기준에서 `association_strength_pairs.csv`의 원공기빈도(raw)는 11쌍 중 10쌍이 고유명 정확 일치로 재현되고, `anger–Agamemnon`은 부칭 3행(1.224 / 1.283 / 1.387)을 포함해 **raw = 10**입니다(정확 일치만이면 7).
+
 ## 인용 (Citation)
 
 > 정운조(鄭雲操). 감정어휘 기반 상향식 서사 분석 모형: 호메로스 『일리아스』를 중심으로 한 디지털인문학적 접근. 『국제문화연구』.
