@@ -76,9 +76,11 @@ python code/run_reliability.py data/recoding_template.csv
 ```
 `recoding_template.csv`의 `intensity_2nd` 열에 2차 강도를 입력한 뒤 실행하면 완전일치율·±1 이내 비율·평균 절대차이·선형 가중 카파가 출력됩니다. 자세한 절차는 `docs/intensity_recoding_reliability.md` 참조.
 
-> 연관강도(PMI·nPMI·LogDice)의 공기 집계는 원문 행을 입력으로 하므로, 공개본에는 산출 **결과값**(`association_strength_pairs.csv`)만 수록합니다.
+> 연관강도(PMI·nPMI·LogDice)의 공기 집계는 원문 행을 입력으로 하므로, 공개본에는 산출 **결과값**(`association_strength_pairs.csv`)만 수록합니다. `association_strength_pairs.csv`에는 각 요소의 출현 행 수(`emotion_lines`·`character_lines`), 동일 행 공기 수(`raw_cooccurrence`), 전체 행 수(`total_lines` = 15,869)를 함께 수록하여 외부에서 바로 검산할 수 있도록 하였습니다.
 
-> **인물 식별 기준(character identification)**: 공기 집계에서 인물은 원칙적으로 **고유명 정확 일치**로 식별하며, **아가멤논만 표준 부칭**(Atreides · “son of Atreus” · “Atreus’ son”)을 포함합니다. 이 기준에서 `association_strength_pairs.csv`의 원공기빈도(raw)는 11쌍 중 10쌍이 고유명 정확 일치로 재현되고, `anger–Agamemnon`은 부칭 3행(1.224 / 1.283 / 1.387)을 포함해 **raw = 10**입니다(정확 일치만이면 7).
+> **산식(reproducible formulas)**: 전체 행 수 `N = 15,869`를 기준으로 동일 행(line) 공기를 세어 다음과 같이 산출한다(로그의 밑은 2). `PMI = log₂(c·N / (f_x·f_y))`, `nPMI = PMI / (−log₂(c/N))`, `LogDice = 14 + log₂(2c / (f_x + f_y))` (c = 공기 행 수, f_x·f_y = 각 요소의 출현 행 수). 예: `anger`(f_x = 225) – `Zeus`(f_y = 523), 공기 c = 16 → `PMI = log₂(16·15869 / (225·523)) ≈ 1.11`.
+
+> **인물 식별 기준(character identification)**: 공기 집계에서 인물은 **모두 고유명 정확 일치**(exact name match)로 식별한다(예: `Agamemnon`은 부칭 Atreides 등을 포함하지 않는다). 이 기준에서 `association_strength_pairs.csv`의 11개 쌍은 공개 데이터만으로 재현된다.
 
 ## 인용 (Citation)
 
